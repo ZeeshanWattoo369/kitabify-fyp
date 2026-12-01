@@ -8,7 +8,7 @@ Kitabify helps time-constrained readers discover a book, read or listen to its c
 
 ## Why I built Kitabify
 
-The project focused on readers in Pakistan who want to learn from books in short sessions. Reading or listening, saving an idea, and checking what they understood can mean moving between several apps. I made the book page the starting point for all three activities, so a reader can choose how to spend a session and pick up where they left off.
+The project focused on readers in Pakistan who want to learn from books in short sessions. Reading or listening, saving an idea, and checking what they understood can mean moving between several apps. I designed the book page around that sequence, with the summary, narration, and AI review all available from the same title.
 
 ## The reader journey
 
@@ -22,35 +22,27 @@ The project focused on readers in Pakistan who want to learn from books in short
 | <img src="assets/audio.png" alt="Kitabify audio player with chapter playback and speed controls" width="230"> | <img src="assets/study-quiz.png" alt="Kitabify quiz screen showing a practice question and four answer options" width="230"> |
 | Play the narrated summary, jump between segments, or adjust playback speed. | Ask a question about the book, revisit key insights as flashcards or a storyboard, or take a quiz. |
 
-*Screenshots were rendered from Kitabify’s Flutter layouts. Deep Focus is a sample book, and the audio screen shows a simulated playback state. The Discover screen uses original showcase covers for recognizable titles.*
-
-<details>
-<summary>Discover portrait credits</summary>
-
-- Cal Newport portrait by Penny Gray Photography, cropped. [Cal Newport’s media kit](https://calnewport.com/media-kit/)
-- James Clear portrait by James Clear, cropped. [Original photograph](https://commons.wikimedia.org/wiki/File:James_Clear_in_2010.jpg) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
-- Robert Greene portrait by Author Robert Greene, cropped. [Original photograph](https://commons.wikimedia.org/wiki/File:Robert_Greene_B%26W.jpg) · [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/)
-
-</details>
+*Kitabify’s Flutter screens, rendered with demo content and a sample playback state.*
 
 ## Designing the mobile experience
 
-- **Keep the next action easy to find.** The book page puts reading, listening, and asking AI about that title together. A Continue Reading card on Home makes it easy to return to an unfinished summary. Reader groups give readers a place to discuss books.
-- **Let readers adjust the experience where they use it.** Text size, line spacing, Urdu translation, and highlights are available inside the reader. The player shows the current segment and keeps skip and speed controls with playback.
-- **Give each kind of review its own interface.** Chat supports open-ended book questions, flashcards present short prompts, and quizzes guide readers through one question at a time.
+- **Make short sessions easy to resume.** Home surfaces an unfinished title in a Continue Reading card, so readers can return to it without browsing the catalog again.
+- **Keep adjustments close to the content.** The reader offers text size, line spacing, highlights, and Urdu translation in the reading view. The player keeps the current segment, skip controls, and playback speed together.
+- **Match the interface to the review task.** Chat leaves room for open-ended questions. Flashcards use short prompts, and quizzes present one question at a time. Reader groups give readers a place to discuss books with one another.
 
 ## How I built it
 
-| Area | Implementation and purpose |
-| --- | --- |
-| Flutter architecture | Feature-based folders organize views, models, providers, and repositories. Provider keeps application state outside the screen widgets. |
-| Reading and playback | The reader and the `just_audio` player use a shared continue-reading provider to save a reader’s place as they move through pages or audio segments. |
-| Personalization | The hybrid recommender starts with onboarding preferences or popular titles. As activity builds up, it ranks books using content preferences, interaction recency, and patterns across users. Recommendations are cached between updates. |
-| Book-specific AI | A callable Firebase Cloud Function builds a prompt from the selected book and review action, then calls Groq. Flutter presents the result as chat, a quiz, flashcards, or a storyboard. |
-| Catalog and accounts | Firebase Authentication handles sign-in, Firestore stores app data, and Firebase Storage serves media. A companion Flutter web dashboard supports book and author management. |
+| Engineering decision | Implementation | What it enables |
+| --- | --- | --- |
+| Organize Flutter by feature | Feature folders group views, models, providers, and repositories. Provider manages application state outside screen widgets. | Each feature owns its UI while data access and state stay separate from rendering. |
+| Save progress through a shared flow | The summary reader and `just_audio` player write page or playback progress through the same provider. | Home can surface an unfinished title from either mode. |
+| Personalize discovery as usage grows | The hybrid recommender starts with onboarding preferences or popular titles, then combines content preferences, recent interactions, and patterns across users. It caches rankings between updates. | New readers have a starting point, and suggestions can adapt as they use the app. |
+| Keep AI requests tied to a book | A callable Firebase Cloud Function builds a prompt from the selected book and action, then calls Groq. Flutter displays the response in the matching review view. | Readers can ask a question or practice recall in the context of the title they chose. |
 
-## Delivery and evaluation
+Firebase Authentication handles sign-in, Firestore stores application data, and Firebase Storage serves media. A companion Flutter web dashboard supports book and author management.
 
-I led the project’s UI/UX design and implemented the mobile features, including the reader, playback, recommendations, and AI-assisted review. My teammate helped with documentation.
+## What I delivered
 
-I demonstrated the Android app at the university’s final evaluation. The submitted report documents functional checks across the reader journey, including personalized discovery, reading, audio playback, and book-specific AI review.
+I designed the mobile interface and implemented the Flutter app, from discovery and recommendations through the reader, audio player, and book-specific AI review. My teammate helped prepare the project documentation.
+
+I presented the completed Android app at the university’s final evaluation. The submitted report documents functional checks for the full reader journey, from finding a relevant title to reading or listening to its summary and reviewing what it covered.
